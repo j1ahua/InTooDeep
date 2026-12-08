@@ -411,7 +411,10 @@ function startSequence() {
       document.body.classList.remove("intro-active");
       lenis.start();
       ScrollTrigger.refresh();
-    });
+    })
+
+    // title fades in as soon as the intro finishes
+    .to(".hero h1.sr-only", { opacity: 1, duration: 1.2, ease: "power2.out" });
 }
 
 function onIntroClick(e) {
