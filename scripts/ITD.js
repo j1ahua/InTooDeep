@@ -112,7 +112,12 @@ const material = new THREE.ShaderMaterial({
     },
     transparent: true,
     blending: THREE.AdditiveBlending,
-    depthWrite: false
+    depthWrite: false,
+    // the rim mesh shares the apple's exact geometry, so pull it slightly toward
+    // the camera; otherwise some GPUs z-fight and the rim flickers in speckles
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1
 });
 
 //Add lights to the scene, so we can see the 3D model
