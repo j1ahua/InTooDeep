@@ -6,7 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 document.body.classList.add("intro-active");
 //values that scrolling controls:
 const apple = { x: 0, y: 0, scale: 1, spin: 0};
-const intro = { scale: 0.5, spin: 0.5};
+const intro = { scale: 0.15, spin: 0.5};
 let introActive = true;
 
 let baseScale = 1; //the apple's original scale from the gltf
@@ -348,17 +348,18 @@ appleMove(POS.about, POS.contact, Math.PI * 5, Math.PI * 7, {
   trigger: ".contact", start: "top bottom", end: "top 40%"
 });
 
-// cards ease in as they enter from the right
+// cards ease in as they enter from the right, and ease back out the same way when scrolling up
 gsap.utils.toArray(".episode-card").forEach((card) => {
   gsap.fromTo(card,
     { opacity: 0, scale: 0.85, x: 40 },
     {
-      opacity: 1, scale: 1, x: 0, duration: 0.6, ease: "power3.out",
+      opacity: 1, scale: 1, x: 0, ease: "power2.out",
       scrollTrigger: {
         trigger: card,
         containerAnimation: horizontalTween, // tells ScrollTrigger the card moves sideways
-        start: "left 90%",
-        toggleActions: "play none none reverse"
+        start: "left 100%",
+        end: "left 70%",
+        scrub: 0.5 // tied to scroll position, so scrolling up plays it backwards
       }
     }
   );
@@ -393,15 +394,10 @@ function startSequence() {
     .to(intro, { scale: 1.6, duration: 1.2, ease: "power2.in" }, 0)
     .to(intro, { spin: Math.PI * 6, duration: 1.2, ease: "power2.in" }, 0)
 
-    // swap the solid black for the two eyelids (looks identical)
-    .add(() => {
-      gsap.set(".eyelid", { opacity: 1 });
-      document.getElementById("intro").style.background = "transparent";
-    }, 1.2)
+    // colour floods back into the greyed-out gradient (see scripts/gradient.js)
+    .to(window.gradientBG, { saturation: 1, duration: 2.4, ease: "power2.inOut" }, 0.3)
 
-    // eyes open: lids part, apple settles to normal size and slows to a stop
-    .to(".eyelid.top",    { yPercent: -100, duration: 1.4, ease: "power3.inOut" }, 1.3)
-    .to(".eyelid.bottom", { yPercent:  100, duration: 1.4, ease: "power3.inOut" }, 1.3)
+    // apple settles to normal size and slows to a stop
     .to(intro, { scale: 1, duration: 1.4, ease: "power3.inOut" }, 1.3)
     .to(intro, { spin: Math.PI * 8, duration: 1.4, ease: "power3.out" }, 1.2)
 
