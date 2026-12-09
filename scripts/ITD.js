@@ -103,8 +103,8 @@ const fragmentShader = `
     }
 `;
 const material = new THREE.ShaderMaterial({
-    vertexShader: vertexShader,
-    fragmentShader: fragmentShader,
+    vertexShader,
+    fragmentShader,
     uniforms: {
         rimColor: { value: new THREE.Color(0x47002E)},
         rimPower: { value: 5.0 },
@@ -112,7 +112,10 @@ const material = new THREE.ShaderMaterial({
     },
     transparent: true,
     blending: THREE.AdditiveBlending,
-    depthWrite: false
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffSetFactor: -1,
+    polygonOffsetUnits: -1
 });
 
 //Add lights to the scene, so we can see the 3D model
