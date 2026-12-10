@@ -161,7 +161,7 @@ loader.load(
                 // base mesh: real lit material, keeps textures + reacts to your lights
                 child.material = new THREE.MeshStandardMaterial({
                     map: original.map,
-                    normalMap: original.normalMap,
+                    normalMap: null,
                     metalnessMap: original.metalnessMap,
                     roughnessMap: original.roughnessMap,
                     metalness: original.metalness,
